@@ -456,4 +456,52 @@ $(function () {
 		$this.toggleClass('is-open');
 		$target.slideToggle();
     });
+
+	// ==================== Video Slick Carousel ====================
+
+	var videoSlickBasicSetting = {
+		dots: false,
+		arrows: false,
+		infinite: true,
+	};
+
+	var slickVideoSetting = {
+		centerMode: true,
+		slidesToShow: 3,
+		slidesToScroll: 1,
+		centerPadding: '70px',
+		draggable: false,
+		autoplay: true,
+		autoplaySpeed: 3000,
+		speed: 800,
+		cssEase: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+		pauseOnHover: true,
+		responsive: [
+			{
+				breakpoint: 768,
+				settings: {
+					centerPadding: '25px',
+					slidesToShow: 1
+				}
+			},
+		],
+	};
+
+	function initVideoSlick() {
+		var slickVideo = $(".js-videoSlick");
+
+		if (slickVideo.length === 0) {
+			return;
+		}
+
+		if (slickVideo.hasClass('slick-initialized')) {
+			slickVideo.slick('unslick');
+		}
+
+		currentSlideIndex = 0;
+
+		slickVideo.slick($.extend({}, slickBasicSetting, slickVideoSetting));
+	}
+
+	initVideoSlick();
 });
